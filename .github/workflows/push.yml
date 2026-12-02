@@ -152,7 +152,7 @@ jobs:
           distribution: temurin
           java-version: ${{ env.JAVA_VERSION }}
           cache: gradle
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version-file: package.json
           cache: npm
@@ -200,7 +200,7 @@ jobs:
           pattern: vsix-*
           merge-multiple: true
           path: dist
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version-file: package.json
           cache: npm
