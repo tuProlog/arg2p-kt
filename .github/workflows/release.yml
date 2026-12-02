@@ -134,7 +134,7 @@ jobs:
           # Full history: the back-merge step below needs a real merge base.
           fetch-depth: 0
       - name: Install Node
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version-file: package.json
           cache: npm
