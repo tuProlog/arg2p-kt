@@ -86,7 +86,7 @@
     "@codemirror/state": "6.7.6",
     "@codemirror/view": "6.44.2",
     "@lezer/highlight": "1.2.5",
-    "cytoscape": "3.35.0",
+    "cytoscape": "3.35.1",
     "lit": "3.3.3"
   },
   "devDependencies": {
