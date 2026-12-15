@@ -8,8 +8,13 @@ import it.unibo.tuprolog.argumentation.engine.vm.Machine.Companion.CALL
 import it.unibo.tuprolog.argumentation.engine.vm.Machine.Companion.NONE
 import it.unibo.tuprolog.argumentation.engine.vm.Machine.Raised
 import it.unibo.tuprolog.argumentation.engine.words.Words.LIST
+import it.unibo.tuprolog.argumentation.engine.words.Words.REF
+import it.unibo.tuprolog.argumentation.engine.words.payload
 import it.unibo.tuprolog.argumentation.engine.words.shifted
+import it.unibo.tuprolog.argumentation.engine.words.tag
 import it.unibo.tuprolog.argumentation.engine.words.word
+import it.unibo.tuprolog.core.Atom
+import it.unibo.tuprolog.core.Struct
 
 /**
  * The solutions of a goal in a nested run of the machine [m], above a barrier choice point that restores the state before
@@ -38,12 +43,22 @@ internal class NestedRuns(
         goal: Int,
         result: Int,
     ): Int {
+        checkListOrPartial(result)
         val pins = m.pins
         val pinnedResult = pins.pin(result)
         solutions(template, goal, Int.MAX_VALUE)
         val resultWord = pins.words[pinnedResult]
         pins.truncate(pinnedResult)
         return if (heap.unify(resultWord, collected)) CONTINUE else FAIL
+    }
+
+    // (a result neither a list nor a partial list: the type error of ISO, raised before the goal runs)
+    private fun checkListOrPartial(result: Int) {
+        var w = heap.deref(result)
+        while (tag(w) == LIST) w = heap.deref(heap.cells[payload(w) + 1])
+        if (tag(w) == REF || w == m.program.emptyList) return
+        val culprit = heap.toTerm(heap.deref(result), HashMap())
+        throw Raised(m.error(Struct.of("type_error", Atom.of("list"), culprit), "findall/3"))
     }
 
     /**

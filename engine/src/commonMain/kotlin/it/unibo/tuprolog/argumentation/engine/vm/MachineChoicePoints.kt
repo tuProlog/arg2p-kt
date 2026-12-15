@@ -297,6 +297,9 @@ internal fun Machine.cutTo(barrier: Int) {
  * then restored to the state of the oldest one popped, if any)
  */
 internal fun Machine.backtrack(cpBase: Int): Boolean {
+    // (the retries counted here only: backtrackHere retries the clauses of a theory and the alternatives of a clause, as
+    // many as there are, and a loop of them without end calls a goal, counted by call)
+    countRetry()
     if (delayedNext >= 0 && retryDelayed()) return true
     while (cpTop > cpBase) {
         restoreTop()
@@ -345,7 +348,7 @@ internal fun Machine.backtrack(cpBase: Int): Boolean {
                 val call = calls[nextClause] as StoredCall
                 val from = cps[base + CP_KEY]
                 val arity = popWithArguments(base)
-                if (stores.tryStored(call, from, arity, nextClause) != FAIL) return true
+                if (stores.tryStored(call, from, arity) != FAIL) return true
             }
             else -> if (retryTop(base, functor)) return true
         }

@@ -43,7 +43,7 @@ internal class StoreLookup(
         val g = heap.deref(goal)
         val candidates = store.candidates(heap.cells, g)
         if (candidates.size == 0) return FAIL
-        return tryStored(StoredCall(candidates, wrap, false), candidates.size - 1, loadArguments(g), Machine.NONE)
+        return tryStored(StoredCall(candidates, wrap, false), candidates.size - 1, loadArguments(g))
     }
 
     /** Answers `clause(Head, Body)`, for a callable [head]: the clauses of [store] whose head and body unify with them */
@@ -59,7 +59,7 @@ internal class StoreLookup(
         val arity = loadArguments(g)
         if (arity + 1 > m.regs.size) m.regs = m.regs.copyOf((arity + 1) * 2)
         m.regs[arity] = body
-        return tryStored(StoredCall(candidates, null, true), candidates.size - 1, arity + 1, Machine.NONE)
+        return tryStored(StoredCall(candidates, null, true), candidates.size - 1, arity + 1)
     }
 
     /**
@@ -125,12 +125,11 @@ internal class StoreLookup(
     }
 
     // Tries the clauses of [call] from position [from] down: past the heads that cannot match, a choice point left if
-    // another may. [index] is that of the call among [calls], once it has one
+    // another may
     fun tryStored(
         call: StoredCall,
         from: Int,
         arity: Int,
-        index: Int,
     ): Int {
         val items = call.candidates.items
         val headArity = if (call.asClause) arity - 1 else arity
@@ -140,14 +139,10 @@ internal class StoreLookup(
         var next = i - 1
         while (next >= 0 && !headMayMatch(items[next]!!.record, headArity)) next--
         if (next >= 0) {
-            val at =
-                if (index != Machine.NONE) {
-                    index
-                } else {
-                    m.calls.add(call)
-                    m.calls.size - 1
-                }
-            m.pushChoicePoint(Machine.STORED, at, arity, 0, m.continuation, next)
+            // (the call above the choice point's mark of the calls, as primitives and natives put theirs: popping or
+            // cutting the choice point drops it, a retry adds it again)
+            m.pushChoicePoint(Machine.STORED, m.calls.size, arity, 0, m.continuation, next)
+            m.calls.add(call)
         }
         val record = items[i]!!.record
         enterRecord(record)
