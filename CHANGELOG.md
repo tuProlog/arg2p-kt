@@ -1,3 +1,31 @@
+## [0.26.16](https://github.com/tuProlog/arg2p-kt/compare/0.26.15...0.26.16) (2026-12-15)
+
+### Dependency updates
+
+* **deps:** update dependency @types/node to v26.6.12 ([#750](https://github.com/tuProlog/arg2p-kt/issues/750)) ([d61008d](https://github.com/tuProlog/arg2p-kt/commit/d61008d974eb27c57805e392fe17c6accd3cac90))
+* **deps:** update dependency semantic-release-preconfigured-conventional-commits to v1.1.162 ([#748](https://github.com/tuProlog/arg2p-kt/issues/748)) ([3920125](https://github.com/tuProlog/arg2p-kt/commit/39201255b783935406f0a3898bcd7ec7c633c9d5))
+* **deps:** update dependency semantic-release-preconfigured-conventional-commits to v1.1.163 ([#755](https://github.com/tuProlog/arg2p-kt/issues/755)) ([90bdc5f](https://github.com/tuProlog/arg2p-kt/commit/90bdc5f071b698170735c18bcfb6caa1e865127f))
+* **deps:** update dependency vite to v8.4.3 ([#763](https://github.com/tuProlog/arg2p-kt/issues/763)) ([9ca0911](https://github.com/tuProlog/arg2p-kt/commit/9ca09117002f8d795d3b5bfcb57be9ba97be5aad))
+* **deps:** update dependency vite to v8.4.4 ([#769](https://github.com/tuProlog/arg2p-kt/issues/769)) ([c021ec4](https://github.com/tuProlog/arg2p-kt/commit/c021ec4b4bcc9803079090a2cae5a8363125c503))
+* **deps:** update gradle to v9.9.4 ([#751](https://github.com/tuProlog/arg2p-kt/issues/751)) ([1e618b9](https://github.com/tuProlog/arg2p-kt/commit/1e618b91a3751f834eef5bcd9a02877106818f4d))
+* **deps:** update ktmpp to v6.1.9 ([#778](https://github.com/tuProlog/arg2p-kt/issues/778)) ([4bf8cd5](https://github.com/tuProlog/arg2p-kt/commit/4bf8cd5a31d094a03acbb5f907250e2e89c128cb))
+
+### Bug Fixes
+
+* **engine:** bugs found by the review of the machine ([4ffdd3a](https://github.com/tuProlog/arg2p-kt/commit/4ffdd3a6f939f11087969630863b056d971e272f))
+
+### Build and continuous integration
+
+* **deps:** update dependency modelcontextprotocol/registry to v1.8.24 ([#756](https://github.com/tuProlog/arg2p-kt/issues/756)) ([75646b2](https://github.com/tuProlog/arg2p-kt/commit/75646b2ddfc47bf52064571c0015c00601f76208))
+* **deps:** update dependency modelcontextprotocol/registry to v1.8.26 ([#759](https://github.com/tuProlog/arg2p-kt/issues/759)) ([1a4e1cd](https://github.com/tuProlog/arg2p-kt/commit/1a4e1cd7c964d5322d562284613db858859ea818))
+* **deps:** update dependency modelcontextprotocol/registry to v1.8.30 ([#761](https://github.com/tuProlog/arg2p-kt/issues/761)) ([31b3ab2](https://github.com/tuProlog/arg2p-kt/commit/31b3ab2057f1007aae05597d9e5d5a163306e324))
+* **deps:** update dependency modelcontextprotocol/registry to v1.8.31 ([#764](https://github.com/tuProlog/arg2p-kt/issues/764)) ([8e41681](https://github.com/tuProlog/arg2p-kt/commit/8e416813bd288eebf6bf653a8d5038408cb5a4a6))
+* **deps:** update dependency modelcontextprotocol/registry to v1.8.32 ([#770](https://github.com/tuProlog/arg2p-kt/issues/770)) ([be3a59a](https://github.com/tuProlog/arg2p-kt/commit/be3a59a5bc1a22c74f1bdcbdc01389bf6e45c44e))
+* **deps:** update dependency modelcontextprotocol/registry to v1.8.33 ([#774](https://github.com/tuProlog/arg2p-kt/issues/774)) ([be63baa](https://github.com/tuProlog/arg2p-kt/commit/be63baad4ca8b459dbcb3f0694f5cb8e9b7c775b))
+* drop macOS from the test grid ([5890494](https://github.com/tuProlog/arg2p-kt/commit/5890494c487309cdbc233b1af212ce1e1379d137))
+* fail the gate when a job got no runner, and use a mirror of Maven Central ([790387b](https://github.com/tuProlog/arg2p-kt/commit/790387b6e6b1b573184b356e4d426b8a80b88668))
+* pin the version of gson ([9831f8e](https://github.com/tuProlog/arg2p-kt/commit/9831f8e9a6cbaa590d3402b9cf67f0bf88625413))
+
 ## [0.26.15](https://github.com/tuProlog/arg2p-kt/compare/0.26.14...0.26.15) (2026-12-09)
 
 ### Dependency updates
