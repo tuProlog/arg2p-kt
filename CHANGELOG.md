@@ -1,3 +1,9 @@
+## [0.26.18](https://github.com/tuProlog/arg2p-kt/compare/0.26.17...0.26.18) (2026-12-15)
+
+### Bug Fixes
+
+* **deps:** update dependency @codemirror/view to v6.44.3 ([09be785](https://github.com/tuProlog/arg2p-kt/commit/09be785bb05aeab8fa9d7f1736807aaf16432dac))
+
 ## [0.26.17](https://github.com/tuProlog/arg2p-kt/compare/0.26.16...0.26.17) (2026-12-15)
 
 ### Bug Fixes
