@@ -159,6 +159,8 @@ project(":actor-solver") {
 allprojects {
     repositories {
         google()
+        // Google's mirror of Maven Central, which limits the requests of the runners of CI (429); Central has what it lacks
+        maven("https://maven-central.storage-download.googleapis.com/maven2/")
         mavenCentral()
     }
 
