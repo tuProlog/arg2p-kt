@@ -4,7 +4,7 @@ on:
     # What the tests run on, as release.yml tells from the changes of a push (everything, run by hand)
     inputs: &inputs
       full:
-        description: Every platform (Windows, macOS and Linux, the older Node.js too), rather than Linux alone
+        description: Windows and Linux (the older Node.js too), rather than Linux alone
         type: boolean
         default: true
       jvm:
@@ -45,8 +45,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # every platform, or Linux alone (a branch of its own, whose merge runs on every platform)
-        os: &os ${{ fromJSON(inputs.full && '["windows-latest", "macos-latest", "ubuntu-26.04"]' || '["ubuntu-26.04"]') }}
+        # Windows and Linux, or Linux alone (a branch of its own, whose merge runs on both). No macOS: GitHub's arm64
+        # runners often never pick its jobs up (cancelled after 15 minutes, no step run), and the tests run on the same
+        # JVM and Node.js there; the release still builds on macOS (push.yml)
+        os: &os ${{ fromJSON(inputs.full && '["windows-latest", "ubuntu-26.04"]' || '["ubuntu-26.04"]') }}
     runs-on: ${{ matrix.os }}
     steps:
       - name: Checkout
