@@ -1,3 +1,15 @@
+## [0.26.18](https://github.com/tuProlog/arg2p-kt/compare/0.26.17...0.26.18) (2026-12-15)
+
+### Bug Fixes
+
+* **deps:** update dependency @codemirror/view to v6.44.3 ([09be785](https://github.com/tuProlog/arg2p-kt/commit/09be785bb05aeab8fa9d7f1736807aaf16432dac))
+
+## [0.26.17](https://github.com/tuProlog/arg2p-kt/compare/0.26.16...0.26.17) (2026-12-15)
+
+### Bug Fixes
+
+* **deps:** update dependency com.fasterxml.jackson.module:jackson-module-kotlin to v2.23.1 ([0fc99ea](https://github.com/tuProlog/arg2p-kt/commit/0fc99eabf77a1881d04cf0cb7c3d113f863b0ebb))
+
 ## [0.26.16](https://github.com/tuProlog/arg2p-kt/compare/0.26.15...0.26.16) (2026-12-15)
 
 ### Dependency updates
