@@ -78,18 +78,29 @@ internal fun Machine.goal(
 // Every so many calls, or the heap above its threshold: the collection, the deadline and the interruption
 internal fun Machine.housekeeping(arity: Int) {
     if (heap.top > gcThreshold) collect(arity)
-    if (callsSinceCheck >= CHECK_EVERY) {
-        callsSinceCheck = 0
-        // (a reading of the time only for a resolution with a limit)
-        val chronometer = environment.chronometer
-        if (chronometer.checkNow()) {
-            val context: ExecutionContext = PrologExecutionContext(environment)
-            throw Halt(TimeOutException(exceededDuration = chronometer.timeout, context = context))
-        }
-        if (cancelled || resolutionInterrupted()) {
-            val context: ExecutionContext = PrologExecutionContext(environment)
-            throw Halt(ResolutionException(INTERRUPTED, context = context))
-        }
+    if (callsSinceCheck >= CHECK_EVERY) checkLimits()
+}
+
+// Every so many retries of choice points of builtins, primitives, natives and stores: the deadline and the interruption,
+// for a loop of retries that calls no goal (`repeat, 1 > 2`: the inline instructions call nothing). No collection: the
+// registers are not roots there
+@Suppress("NOTHING_TO_INLINE")
+internal inline fun Machine.countRetry() {
+    if (++callsSinceCheck >= CHECK_EVERY) checkLimits()
+}
+
+// The deadline and the interruption, the count of calls and retries started again
+internal fun Machine.checkLimits() {
+    callsSinceCheck = 0
+    // (a reading of the time only for a resolution with a limit)
+    val chronometer = environment.chronometer
+    if (chronometer.checkNow()) {
+        val context: ExecutionContext = PrologExecutionContext(environment)
+        throw Halt(TimeOutException(exceededDuration = chronometer.timeout, context = context))
+    }
+    if (cancelled || resolutionInterrupted()) {
+        val context: ExecutionContext = PrologExecutionContext(environment)
+        throw Halt(ResolutionException(INTERRUPTED, context = context))
     }
 }
 

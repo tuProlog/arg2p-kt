@@ -756,12 +756,13 @@ internal class Machine(
                         val w = arithmetic.word(code, at + 4, n, regs, local, frame + FRAME)
                         if (w != 0) {
                             val operand = code[at + 2]
-                            when (code[at + 1]) {
+                            when (val kind = code[at + 1]) {
                                 Op.T_X -> if (!heap.unify(regs[operand], w)) break@dispatch
                                 Op.T_Y -> if (!heap.unify(local[frame + FRAME + operand], w)) break@dispatch
                                 Op.T_NEW_X -> regs[operand] = w
                                 Op.T_NEW_Y -> local[frame + FRAME + operand] = w
-                                else -> if (operand != w) break@dispatch
+                                // (a constant, or a variable of the clause alone: T_VOID)
+                                else -> if (!toTarget(kind, operand, w)) break@dispatch
                             }
                         } else {
                             // The builtin: the target and the expression as words in the registers, which are kept

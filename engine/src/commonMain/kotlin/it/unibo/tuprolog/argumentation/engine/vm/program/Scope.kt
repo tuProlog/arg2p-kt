@@ -95,6 +95,46 @@ internal class Scope(
         return true
     }
 
+    /**
+     * Leaves of the dynamic clauses only those of [kept]: the dynamic knowledge base retractall/1 leaves, a part of the
+     * one there was, in its order. A predicate keeping as many dynamic clauses as it has is not touched
+     */
+    fun keepDynamic(kept: Iterable<Clause>) {
+        val byFunctor = HashMap<Int, MutableList<Clause>>()
+        for (clause in kept) {
+            val head = clause.head ?: continue
+            byFunctor.getOrPut(program.functor(head.functor, head.arity)) { ArrayList() }.add(clause)
+        }
+        var changed = false
+        for (predicate in predicates) {
+            if (predicate == null) continue
+            val left: List<Clause> = byFunctor[predicate.functor] ?: emptyList()
+            if (predicate.clauses.count { it.dynamic } == left.size) continue
+            changed = true
+            // (the dynamic clauses in order, each the next one kept or removed)
+            var j = 0
+            var i = 0
+            while (i < predicate.size) {
+                val clause = predicate.table.clauses[i]!!
+                if (!clause.dynamic) {
+                    i++
+                } else if (j < left.size && clause.source.equals(left[j], false)) {
+                    i++
+                    j++
+                } else {
+                    predicate.removeAt(i)
+                }
+            }
+            if (j < left.size) {
+                // (a clause kept that was not met in order: the dynamic clauses made again as kept)
+                var k = 0
+                while (k < predicate.size) if (predicate.table.clauses[k]!!.dynamic) predicate.removeAt(k) else k++
+                for (clause in left) predicate.add(program.compiler.compile(clause, true), false)
+            }
+        }
+        if (changed && this === program.theory) program.theoryVersion++
+    }
+
     companion object {
         private val NO_PREDICATES = arrayOfNulls<Predicate>(0)
 

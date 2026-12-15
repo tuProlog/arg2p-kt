@@ -41,6 +41,8 @@ sourceSets.main {
 dependencies {
     implementation(project(":"))
     implementation(libs.lsp4j)
+    // lsp4j asks for a range of versions, for which every repository is asked at each build
+    implementation(libs.gson)
 
     testImplementation(kotlin("test-junit5"))
 }

@@ -77,6 +77,8 @@ internal fun Machine.unwind(
     cpBase: Int,
 ): Int {
     if (delayedNext >= 0) dropDelayed()
+    // (a copy of the ball, as ISO has it: its variables new, none the same variable as one of the query it came from)
+    var copy: Term? = null
     while (cpTop > cpBase) {
         val base = (cpTop - 1) * CP_SIZE
         if (cps[base + CP_KIND] != CATCH || cps[base + CP_CATCH_INACTIVE] != 0) {
@@ -88,7 +90,7 @@ internal fun Machine.unwind(
         val catcher = cpArgs[argsBase + 1]
         val recovery = cpArgs[argsBase + 2]
         popChoicePoint()
-        val ball = heap.fromTerm(raised.ball, HashMap())
+        val ball = heap.fromTerm(copy ?: raised.ball.freshCopy().also { copy = it }, HashMap())
         if (heap.unify(catcher, ball)) {
             cutBarrier = cpTop
             return recovery

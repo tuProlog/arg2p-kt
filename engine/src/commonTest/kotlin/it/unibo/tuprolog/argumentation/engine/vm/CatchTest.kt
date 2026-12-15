@@ -61,6 +61,14 @@ class CatchTest {
         assertEquals(listOf("2", "no"), solutions("catch(member(X, [1, 2, 3]), _, true), X > 1, X < 3"))
     }
 
+    // (ISO: the catcher unifies with a copy of the ball, whose variables are new)
+    @Test
+    fun theBallCaughtIsACopy() {
+        assertEquals(listOf("no"), solutions("catch(throw(f(Y)), f(Z), true), Y == Z"))
+        assertEquals(listOf("1"), solutions("catch(throw(f(Y)), f(Z), true), Y = 1, var(Z), X = Y"))
+        assertEquals(listOf("g(1, 1)"), solutions("catch(throw(g(V, V)), g(A, B), true), A = 1, X = g(A, B)"))
+    }
+
     @Test
     fun anErrorAfterANondeterministicExitIsNotCaught() {
         assertEquals(true, solutions("catch(member(X, [1, 2]), _, true), throw(after)").first().startsWith("error"))
