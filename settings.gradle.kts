@@ -6,6 +6,8 @@ import java.time.format.DateTimeFormatter
 
 pluginManagement {
     repositories {
+        // Google's mirror of Maven Central (see build.gradle.kts), before the portal, which sends to Central for what is there
+        maven("https://maven-central.storage-download.googleapis.com/maven2/")
         gradlePluginPortal()
         google()
         mavenCentral()
