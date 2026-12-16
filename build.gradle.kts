@@ -161,7 +161,13 @@ allprojects {
         google()
         // Google's mirror of Maven Central, which limits the requests of the runners of CI (429); Central has what it lacks
         maven("https://maven-central.storage-download.googleapis.com/maven2/")
-        mavenCentral()
+        mavenCentral {
+            // (Node.js and Yarn are on neither: the Kotlin plugin has repositories of its own for them, asked after these)
+            content {
+                excludeGroup("org.nodejs")
+                excludeGroup("com.yarnpkg")
+            }
+        }
     }
 
     // Gradle itself runs on the JDK set in gradle/gradle-daemon-jvm.properties,

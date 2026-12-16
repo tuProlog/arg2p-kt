@@ -163,9 +163,9 @@ jobs:
         run: |
           if [ -f .released-version ]; then echo "version=$(cat .released-version)" >> "$GITHUB_OUTPUT"; fi
       - name: Back-merge master into develop
-        # Whenever master moves, released or not (a merge of Renovate releasing nothing, say), so that develop never
-        # lacks a commit of master
-        if: github.ref_name == 'master'
+        # After a release alone: what master gets without one (a merge of Renovate releasing nothing, say) comes with the
+        # back-merge of the next
+        if: steps.released.outputs.version != ''
         # A back-merge problem must never fail an otherwise successful release.
         continue-on-error: true
         env:
@@ -176,14 +176,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git fetch --tags origin develop master
-          # after the release, or else at the commit master is at
-          if [ -n "$VERSION" ]; then
-            what="after ${VERSION}" name="$VERSION" title="release ${VERSION}"
-          else
-            commit="$(git rev-parse --short origin/master)"
-            what="at ${commit}" name="$commit" title="master at ${commit}"
-          fi
-          branch="sync/master-to-develop-${name}"
+          branch="sync/master-to-develop-${VERSION}"
           git switch -C "$branch" origin/develop
           if git merge-base --is-ancestor origin/master HEAD; then
             echo "::notice::develop already contains master, nothing to back-merge"
@@ -192,11 +185,11 @@ jobs:
           # --no-ff guarantees a commit that is not tagged [skip ci]. The release
           # commit itself is, so on its own it would never produce the checks
           # develop requires and the PR could never auto-merge.
-          git merge --no-ff origin/master -m "chore: merge master into develop ${what}"
+          git merge --no-ff origin/master -m "chore: merge master into develop after ${VERSION}"
           git push --force origin "$branch"
           gh pr create --base develop --head "$branch" \
-            --title "chore: back-merge ${title} into develop" \
-            --body "Automated back-merge of master (${what}) into develop. Auto-merge is enabled; this lands as soon as the required checks pass." \
+            --title "chore: back-merge release ${VERSION} into develop" \
+            --body "Automated back-merge of master (after ${VERSION}) into develop. Auto-merge is enabled; this lands as soon as the required checks pass." \
             || echo "::notice::a PR already exists for ${branch}"
           gh pr merge "$branch" --auto --merge
   success:
