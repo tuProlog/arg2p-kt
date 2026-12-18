@@ -43,4 +43,4 @@ lsp4j = { module = "org.eclipse.lsp4j:org.eclipse.lsp4j", version.ref = "lsp4j" 
 gson = { module = "com.google.code.gson:gson", version.ref = "gson" }
 
 jackson = "com.fasterxml.jackson.module:jackson-module-kotlin:2.23.1"
-logback-classic = "ch.qos.logback:logback-classic:1.6.8"
+logback-classic = "ch.qos.logback:logback-classic:1.6.9"
