@@ -92,7 +92,7 @@
   "devDependencies": {
     "@tuprolog/arg2p": "file:../build/packages/js",
     "happy-dom": "21.0.4",
-    "typescript": "7.0.2",
+    "typescript": "7.1.2",
     "vite": "8.4.4",
     "vitest": "5.1.2"
   }
