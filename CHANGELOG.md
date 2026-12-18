@@ -1,3 +1,23 @@
+## [0.26.19](https://github.com/tuProlog/arg2p-kt/compare/0.26.18...0.26.19) (2026-12-18)
+
+### Dependency updates
+
+* **deps:** update dependency @vscode/test-electron to v4 ([#791](https://github.com/tuProlog/arg2p-kt/issues/791)) ([3af7831](https://github.com/tuProlog/arg2p-kt/commit/3af7831c19875d64d60bb7a199bd6a7b62a24627))
+* **deps:** update dependency org.danilopianini.git-sensitive-semantic-versioning to v7.3.9 ([#787](https://github.com/tuProlog/arg2p-kt/issues/787)) ([1f221fd](https://github.com/tuProlog/arg2p-kt/commit/1f221fd56fb0a7fa1cfa47bddc94995c3b080600))
+* **deps:** update dependency semantic-release-preconfigured-conventional-commits to v1.1.166 ([#790](https://github.com/tuProlog/arg2p-kt/issues/790)) ([9c47308](https://github.com/tuProlog/arg2p-kt/commit/9c47308eaa70e5bee7a13bb01ec39a59fe617bcc))
+* **deps:** update dependency semantic-release-preconfigured-conventional-commits to v1.1.167 ([#792](https://github.com/tuProlog/arg2p-kt/issues/792)) ([b1b7875](https://github.com/tuProlog/arg2p-kt/commit/b1b7875264c32703fd4730bc672f0bb8a46adbeb))
+* **deps:** update plugin org.danilopianini.gradle-pre-commit-git-hooks to v2.1.36 ([#788](https://github.com/tuProlog/arg2p-kt/issues/788)) ([2c8682a](https://github.com/tuProlog/arg2p-kt/commit/2c8682a7f50e217d05d0e1ae795c0f0d2dcef4bb))
+
+### Bug Fixes
+
+* **deps:** update dependency ch.qos.logback:logback-classic to v1.6.9 ([#795](https://github.com/tuProlog/arg2p-kt/issues/795)) ([b2674fd](https://github.com/tuProlog/arg2p-kt/commit/b2674fda1df8b7a7b44745aa6f276c7807772dae))
+
+### Build and continuous integration
+
+* back-merge on release only, and no requests to Maven Central the mirror can serve ([#785](https://github.com/tuProlog/arg2p-kt/issues/785)) ([162b4b0](https://github.com/tuProlog/arg2p-kt/commit/162b4b028ac719fb4a3ae7d7e04e5162168ee3b2))
+* **deps:** update dependency java-jdk to v25.0.5+100000002.0.lts ([#668](https://github.com/tuProlog/arg2p-kt/issues/668)) ([f36373f](https://github.com/tuProlog/arg2p-kt/commit/f36373f336906aa57f524bc90608f400bd067f64))
+* **deps:** update dependency modelcontextprotocol/registry to v1.8.34 ([#789](https://github.com/tuProlog/arg2p-kt/issues/789)) ([b356ed7](https://github.com/tuProlog/arg2p-kt/commit/b356ed7c66f068b097417dd8aa5f9b35e997debb))
+
 ## [0.26.18](https://github.com/tuProlog/arg2p-kt/compare/0.26.17...0.26.18) (2026-12-15)
 
 ### Bug Fixes
