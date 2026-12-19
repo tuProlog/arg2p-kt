@@ -1,6 +1,6 @@
 {
   "name": "@tuprolog/arg2p-ui",
-  "version": "0.26.19",
+  "version": "0.26.20",
   "description": "The user interface of Arg2P as web components (graphs, solutions, ...), on any engine: the solver of the browser, or one of the JVM",
   "type": "module",
   "main": "./dist/index.js",
@@ -92,7 +92,7 @@
   "devDependencies": {
     "@tuprolog/arg2p": "file:../build/packages/js",
     "happy-dom": "21.0.4",
-    "typescript": "7.0.2",
+    "typescript": "7.1.2",
     "vite": "8.4.4",
     "vitest": "5.1.2"
   }

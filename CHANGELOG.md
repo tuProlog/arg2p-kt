@@ -1,3 +1,18 @@
+## [0.26.20](https://github.com/tuProlog/arg2p-kt/compare/0.26.19...0.26.20) (2026-12-19)
+
+### Dependency updates
+
+* **deps:** update dependency typescript to v7.1.2 ([#794](https://github.com/tuProlog/arg2p-kt/issues/794)) ([d2135b9](https://github.com/tuProlog/arg2p-kt/commit/d2135b986f4464d7f40a2c15f9b47cc78d6ec322))
+
+### Bug Fixes
+
+* **deps:** update dependency ch.qos.logback:logback-classic to v1.6.10 ([#799](https://github.com/tuProlog/arg2p-kt/issues/799)) ([2bc9988](https://github.com/tuProlog/arg2p-kt/commit/2bc998891eefd9f8eaae4c8e60108eeef112d4c3))
+
+### Build and continuous integration
+
+* **deps:** update actions/upload-pages-artifact action to v5.0.1 ([#793](https://github.com/tuProlog/arg2p-kt/issues/793)) ([6ed03e9](https://github.com/tuProlog/arg2p-kt/commit/6ed03e9ea5ce5b316b1a6ca7e921257e93d166a4))
+* **deps:** update dependency modelcontextprotocol/registry to v1.8.37 ([#797](https://github.com/tuProlog/arg2p-kt/issues/797)) ([8e29960](https://github.com/tuProlog/arg2p-kt/commit/8e29960f93750fdc8041446fe8d11d53e6459e5f))
+
 ## [0.26.19](https://github.com/tuProlog/arg2p-kt/compare/0.26.18...0.26.19) (2026-12-18)
 
 ### Dependency updates
