@@ -60,7 +60,7 @@ jobs:
           mkdir -p doc/build/hugo/publish/coverage
           cp -r build/reports/coverage/. doc/build/hugo/publish/coverage
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v5.0.0
+        uses: actions/upload-pages-artifact@v5.0.1
         with:
           path: ./doc/build/hugo/publish
   deploy:
