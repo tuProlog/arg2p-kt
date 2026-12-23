@@ -53,7 +53,7 @@ jobs:
     steps:
       - name: Checkout
         uses: DanySK/action-checkout@0.2.31
-      - uses: DanySK/build-check-deploy-gradle-action@4.0.52
+      - uses: DanySK/build-check-deploy-gradle-action@4.0.53
         with:
           java-version: ${{ env.JAVA_VERSION }}
           build-command: true
@@ -84,7 +84,7 @@ jobs:
     steps:
       - name: Checkout
         uses: DanySK/action-checkout@0.2.31
-      - uses: DanySK/build-check-deploy-gradle-action@4.0.52
+      - uses: DanySK/build-check-deploy-gradle-action@4.0.53
         with:
           java-version: ${{ env.JAVA_VERSION }}
           build-command: ./gradlew jsMainClasses jsTestClasses
@@ -107,7 +107,7 @@ jobs:
           python-version-file: .python-version
           cache: pip
           cache-dependency-path: python/pyproject.toml
-      - uses: DanySK/build-check-deploy-gradle-action@4.0.52
+      - uses: DanySK/build-check-deploy-gradle-action@4.0.53
         with:
           java-version: ${{ env.JAVA_VERSION }}
           # the package as a wheel bundles it: its jars, its version, its Java runtime
@@ -131,7 +131,7 @@ jobs:
           cache-dependency-path: |
             vscode/package-lock.json
             ui/package-lock.json
-      - uses: DanySK/build-check-deploy-gradle-action@4.0.52
+      - uses: DanySK/build-check-deploy-gradle-action@4.0.53
         with:
           java-version: ${{ env.JAVA_VERSION }}
           # the extension carries the language server: its tests run it, through JSON-RPC, and the extension in VS Code
