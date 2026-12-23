@@ -1,3 +1,13 @@
+## [0.26.22](https://github.com/tuProlog/arg2p-kt/compare/0.26.21...0.26.22) (2026-12-23)
+
+### Bug Fixes
+
+* **deps:** update dependency org.java-websocket:java-websocket to v1.6.1 ([#808](https://github.com/tuProlog/arg2p-kt/issues/808)) ([11620fe](https://github.com/tuProlog/arg2p-kt/commit/11620fe928fa0e84ac272ad562cce57bd70955ac))
+
+### Build and continuous integration
+
+* **deps:** update danysk/build-check-deploy-gradle-action action to v4.0.53 ([#807](https://github.com/tuProlog/arg2p-kt/issues/807)) ([322c1d4](https://github.com/tuProlog/arg2p-kt/commit/322c1d49f335dec102e15bc510c3a3eebbdd8e47))
+
 ## [0.26.21](https://github.com/tuProlog/arg2p-kt/compare/0.26.20...0.26.21) (2026-12-23)
 
 ### Dependency updates
