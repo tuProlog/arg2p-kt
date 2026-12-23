@@ -1,3 +1,21 @@
+## [0.26.21](https://github.com/tuProlog/arg2p-kt/compare/0.26.20...0.26.21) (2026-12-23)
+
+### Dependency updates
+
+* **deps:** update dependency semantic-release-preconfigured-conventional-commits to v1.1.168 ([#804](https://github.com/tuProlog/arg2p-kt/issues/804)) ([b780663](https://github.com/tuProlog/arg2p-kt/commit/b780663908a6b23c6576ec6f5f6d8278b37d4660))
+* **deps:** update dependency vite to v8.4.5 ([#803](https://github.com/tuProlog/arg2p-kt/issues/803)) ([4837122](https://github.com/tuProlog/arg2p-kt/commit/483712208f82dafd98ccc72e3cbe0ca5a1677937))
+* **deps:** update doc/site/themes/hugo-book digest to e6da6cb ([#806](https://github.com/tuProlog/arg2p-kt/issues/806)) ([e72d978](https://github.com/tuProlog/arg2p-kt/commit/e72d978e56f94d6534267f34b9171a10a4a6eb05))
+
+### Bug Fixes
+
+* **deps:** update dependency @codemirror/view to v6.44.4 ([#805](https://github.com/tuProlog/arg2p-kt/issues/805)) ([dfe7031](https://github.com/tuProlog/arg2p-kt/commit/dfe7031aab5be1cc5bece391ff5cced6badbcceb))
+
+### Build and continuous integration
+
+* **deps:** update dependency modelcontextprotocol/registry to v1.8.38 ([#798](https://github.com/tuProlog/arg2p-kt/issues/798)) ([e1f7842](https://github.com/tuProlog/arg2p-kt/commit/e1f7842d5b4c851f184206151fc53f426220f20f))
+* **deps:** update dependency modelcontextprotocol/registry to v1.8.39 ([#801](https://github.com/tuProlog/arg2p-kt/issues/801)) ([09e1339](https://github.com/tuProlog/arg2p-kt/commit/09e133954a7e8aa16497a55c34f4ef20c9bd12c2))
+* **deps:** update dependency modelcontextprotocol/registry to v1.8.41 ([#802](https://github.com/tuProlog/arg2p-kt/issues/802)) ([cf25575](https://github.com/tuProlog/arg2p-kt/commit/cf25575ef93543d929893adfa259753b60d5270f))
+
 ## [0.26.20](https://github.com/tuProlog/arg2p-kt/compare/0.26.19...0.26.20) (2026-12-19)
 
 ### Dependency updates
