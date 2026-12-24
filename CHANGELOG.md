@@ -1,3 +1,17 @@
+## [0.26.23](https://github.com/tuProlog/arg2p-kt/compare/0.26.22...0.26.23) (2026-12-24)
+
+### Dependency updates
+
+* **deps:** update dependency vite to v8.4.6 ([#812](https://github.com/tuProlog/arg2p-kt/issues/812)) ([bf2f04a](https://github.com/tuProlog/arg2p-kt/commit/bf2f04a449300ccdaabd5e8d0dec7a143cf87351))
+
+### Bug Fixes
+
+* **deps:** update dependency @codemirror/view to v6.44.5 ([#814](https://github.com/tuProlog/arg2p-kt/issues/814)) ([14817f6](https://github.com/tuProlog/arg2p-kt/commit/14817f610f9fcc8e684be32cfe401130eb2c5962))
+
+### Build and continuous integration
+
+* **deps:** update danysk/build-check-deploy-gradle-action action to v4.0.54 ([#811](https://github.com/tuProlog/arg2p-kt/issues/811)) ([2b44e99](https://github.com/tuProlog/arg2p-kt/commit/2b44e99cffae59073c406adabfba9f8a3bbf3715))
+
 ## [0.26.22](https://github.com/tuProlog/arg2p-kt/compare/0.26.21...0.26.22) (2026-12-23)
 
 ### Bug Fixes
